@@ -36,11 +36,23 @@ body {
     min-height: 330px;
     background-color: #fff;
     border-radius: 15px;
-    padding: 40px 30px; 
+    padding: 40px 30px;
     box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
-    display: flex; 
+    display: flex;
     flex-direction: column;
     justify-content: space-between;
+}
+
+.main-content .sanskrit {
+    font-family: 'Noto Serif Devanagari', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: rgb(4, 1, 30);
+    line-height: 1.7;
+    white-space: pre-line;
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #ccc;
 }
 
 .main-content .text-area {
@@ -56,21 +68,59 @@ body {
     font-weight: bold;
 }
 
-.button-area button {
+.button-area {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.button-area button,
+.custom-jump button {
     background-color: #262626;
     color: #fff;
     font-size: 1.3rem;
-    padding: 10px 20px;
-    margin-top: 20px;
+    padding: 8px 18px;
     border-radius: 5px;
     cursor: pointer;
     border: none;
     transition: 0.3s;
 }
 
-.button-area button:active {
+.button-area button:hover,
+.custom-jump button:hover {
+    background-color: #444;
+}
+
+.button-area button:active,
+.custom-jump button:active {
     background-color: lightblue;
     color: #000;
+}
+
+.custom-jump {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.custom-jump input {
+    width: 100px;
+    padding: 6px 10px;
+    font-size: 1.2rem;
+    border: 2px solid #262626;
+    border-radius: 5px;
+    text-align: center;
+    outline: none;
+}
+
+.custom-jump input:focus {
+    border-color: rgb(4, 1, 30);
+    background-color: #f4f8ff;
 }
 
 @media (max-width: 500px) {
@@ -78,22 +128,36 @@ body {
         width: 100%;
         font-size: 1rem;
     }
-    
+
     .main-content {
         padding: 30px 20px;
         min-height: auto;
     }
 
+    .main-content .sanskrit {
+        font-size: 1.1rem;
+    }
+
     .main-content .text-area {
         font-size: 1.3rem;
     }
-    
+
     .main-content .person {
         font-size: 1.2rem;
     }
 
+    .button-area {
+        flex-wrap: wrap;
+    }
+
     .button-area button {
-        width: 100%;
-        font-size: 1.2rem;
+        flex: 1;
+        font-size: 1.1rem;
+        padding: 8px 10px;
+    }
+
+    .custom-jump input {
+        width: 85px;
+        font-size: 1.1rem;
     }
 }
