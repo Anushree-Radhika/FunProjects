@@ -6,31 +6,42 @@
     <title>radhe</title>
     <!-- StyleSheet -->
     <link rel="stylesheet" href="style.css">
-    <!-- Font -->
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
-    <!-- Font awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 <body>
     <!-- Project 1 : Quote Generator -->
-     <div class="container">
+    <div class="container">
         <div class="header">
             <h2>Bhagvat Gita Quote Generator</h2>
         </div>
         <div class="main-content">
             <div class="text-area">
-                <span class="quote">
-                </span>
+                <div class="sanskrit"></div>
+                <span class="quote"></span>
             </div>
             <div class="person"></div>
 
+            <!-- Navigation Buttons -->
             <div class="button-area">
-                <button id="new-quote">New Quote</button>
+                <button id="prev-quote">&larr; Prev</button>
+                <button id="new-quote">Random</button>
+                <button id="next-quote">Next &rarr;</button>
+            </div>
+
+            <!-- Custom Verse Jump Box -->
+            <div class="custom-jump">
+                <input type="number" id="chapter-input" min="1" max="18" placeholder="Ch (1-18)">
+                <input type="number" id="verse-input" min="1" max="78" placeholder="Verse">
+                <button id="go-btn">Go</button>
             </div>
         </div>
-     </div>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>
