@@ -5,6 +5,7 @@ const goBtn = document.querySelector('#go-btn');
 const chapterInput = document.querySelector('#chapter-input');
 const verseInput = document.querySelector('#verse-input');
 
+const sanskrit = document.querySelector('.sanskrit');
 const quote = document.querySelector('.quote');
 const person = document.querySelector('.person');
 
@@ -18,10 +19,12 @@ let currentVerse = 1;
 
 async function fetchGitaVerse(chapter, verse) {
   try {
+    sanskrit.innerText = "";
     quote.innerText = "Loading divine wisdom...";
     person.innerText = "";
 
-    const response = await fetch(`https://vedicscriptures.github.io/slok/${chapter}/${verse}`);
+    // Updated to the current API route
+    const response = await fetch(`https://vedicscriptures.github.io/bhagavad-gita/${chapter}/${verse}/`);
     
     if (!response.ok) {
       throw new Error("Failed to fetch from API");
@@ -32,16 +35,21 @@ async function fetchGitaVerse(chapter, verse) {
     currentChapter = chapter;
     currentVerse = verse;
 
+    // Keep the custom input boxes synced with the current verse
     chapterInput.value = chapter;
     verseInput.value = verse;
     verseInput.max = maxVersesPerChapter[chapter - 1];
 
-    const translation = data.siva?.et || data.prabhu?.et || "Translation unavailable.";
+    const rawTranslation = data.siva?.et || data.prabhu?.et || "Translation unavailable.";
+    const translation = rawTranslation.replace(/\s+/g, ' ').trim();
+    
+    sanskrit.innerText = data.slok || "";
     quote.innerText = `"${translation}"`;
     person.innerText = `- Bhagavad Gita (Chapter ${chapter}, Verse ${verse})`;
     
   } catch (error) {
     console.error('Error fetching the Gita verse:', error);
+    sanskrit.innerText = "";
     quote.innerText = "Oops! Could not fetch the verse right now.";
     person.innerText = "";
   }
@@ -99,19 +107,19 @@ function jumpToCustomVerse() {
 
   fetchGitaVerse(chapter, verse);
 }
+
+// Event Listeners
 newBtn.addEventListener('click', getRandomGitaVerse);
 nextBtn.addEventListener('click', getNextVerse);
 prevBtn.addEventListener('click', getPrevVerse);
 goBtn.addEventListener('click', jumpToCustomVerse);
 
-// Allow pressing "Enter" inside the inputs to jump immediately
 [chapterInput, verseInput].forEach(input => {
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') jumpToCustomVerse();
   });
 });
 
-// Dynamically update max verse hint when chapter changes
 chapterInput.addEventListener('input', () => {
   const ch = parseInt(chapterInput.value, 10);
   if (ch >= 1 && ch <= 18) {
