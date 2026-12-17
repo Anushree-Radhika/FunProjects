@@ -24,3 +24,9 @@ print(result.content)
 
 #Their are parameters in the result which is can set , if allowed for that specific model
 #model = ChatOpenAI(model='gpt-4', temperature=1.5, max_completion_tokens=10)
+# Output:-
+# Radha’s devotion blooms beneath the moonlit sky,  
+# Krishna’s flute sends tender melodies drifting by.  
+# Their love, a river flowing pure and free,  
+# In every heart, they awaken joy and peace,  
+# Two souls, one divine harmony.
